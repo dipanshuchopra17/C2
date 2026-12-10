@@ -5,8 +5,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from .access import AuthStore
-from .agent import Agent
-from .agent.llm import AnthropicLLM
+from .assistant import Agent
+from .assistant.llm import AnthropicLLM
 from .audit import AuditLog
 from .config import Settings, get_settings
 from .ingest import ensure_index

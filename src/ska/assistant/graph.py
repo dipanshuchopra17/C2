@@ -22,7 +22,7 @@ from ..textutil import content_terms
 from .extract import split_units
 from .llm import LLM
 
-log = logging.getLogger("ska.agent")
+log = logging.getLogger("ska.assistant")
 
 MAX_REWRITES = 1
 MAX_UNITS_PER_SECTION = 8

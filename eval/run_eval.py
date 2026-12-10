@@ -19,8 +19,8 @@ from collections import defaultdict
 from pathlib import Path
 
 from ska.access import AuthStore, can_view
-from ska.agent import Agent
-from ska.agent.llm import AnthropicLLM
+from ska.assistant import Agent
+from ska.assistant.llm import AnthropicLLM
 from ska.config import NOT_FOUND_MESSAGE, get_settings
 from ska.ingest import ensure_index
 from ska.models import Principal

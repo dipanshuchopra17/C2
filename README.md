@@ -216,7 +216,7 @@ src/ska/retriever.py    team view, dense + BM25 + RRF + rerank, get_section, lis
 src/ska/access.py       API key store and the one visibility rule
 src/ska/relevance.py    deterministic "is this relevant" gate
 src/ska/sanitize.py     removal of instruction-like text from documents
-src/ska/agent/          LangGraph agent, optional Claude client, extractive answers
+src/ska/assistant/      LangGraph agent, optional Claude client, extractive answers
 src/ska/api.py          POST /ask
 src/ska/mcp_server.py   MCP server (stdio and streamable HTTP)
 src/ska/audit.py        audit log with scrubbing

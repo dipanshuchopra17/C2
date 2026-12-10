@@ -17,7 +17,7 @@ from starlette.requests import Request
 from starlette.responses import JSONResponse
 
 from .access import extract_key
-from .agent.graph import rewrite_rules
+from .assistant.graph import rewrite_rules
 from .config import NOT_FOUND_MESSAGE
 from .models import Principal
 from .relevance import is_relevant

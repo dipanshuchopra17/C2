@@ -1,6 +1,6 @@
 import pytest
 
-from ska.agent import Agent
+from ska.assistant import Agent
 from ska.config import NOT_FOUND_MESSAGE
 from tests.conftest import ENG, FIN, HR
 

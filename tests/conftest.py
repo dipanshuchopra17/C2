@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 
 from ska.access import AuthStore
-from ska.agent import Agent
+from ska.assistant import Agent
 from ska.config import get_settings
 from ska.ingest import ensure_index
 from ska.models import Principal

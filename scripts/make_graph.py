@@ -2,7 +2,7 @@
 
 from pathlib import Path
 
-from ska.agent import Agent
+from ska.assistant import Agent
 from ska.config import get_settings
 
 out = Path(__file__).resolve().parent.parent / "docs"
