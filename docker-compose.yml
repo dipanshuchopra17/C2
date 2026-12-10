@@ -1,0 +1,47 @@
+x-app: &app
+  image: secure-knowledge-assistant:latest
+  build: .
+  environment:
+    # Leave empty to use the demo keys generated on first start, or set your own entries
+    # (team:label:key or team:label:sha256=<digest>) in .env.
+    SKA_API_KEYS: ${SKA_API_KEYS:-}
+    # Optional: enables the Claude-backed agent. Without it the agent runs in rule-based mode.
+    ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+    SKA_LLM_MODEL: ${SKA_LLM_MODEL:-claude-sonnet-4-5}
+  volumes:
+    - ./data/docs:/app/data/docs:ro
+    - ska-data:/data
+    - ska-secrets:/secrets
+
+services:
+  # One-shot job: creates demo keys on first run and builds the search index.
+  ingest:
+    <<: *app
+    command: sh -c "ska bootstrap-keys /secrets && ska ingest"
+
+  api:
+    <<: *app
+    ports:
+      - "8000:8000"
+    depends_on:
+      ingest:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+
+  mcp:
+    <<: *app
+    command: uvicorn ska.mcp_server:http_app_factory --factory --host 0.0.0.0 --port 8001
+    ports:
+      - "8001:8001"
+    depends_on:
+      ingest:
+        condition: service_completed_successfully
+
+volumes:
+  ska-data:
+  ska-secrets:

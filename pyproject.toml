@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "secure-knowledge-assistant"
+version = "1.0.0"
+description = "Access-controlled knowledge assistant with MCP server, LangGraph agent and REST API"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi==0.166.0",
+  "uvicorn==0.56.0",
+  "langgraph==1.3.1",
+  "langchain-core==1.9.3",
+  "anthropic==2.19.0",
+  "mcp==1.30.0",
+  "fastembed==0.9.1",
+  "numpy==2.5.5",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0", "httpx==0.29.0"]
+
+[project.scripts]
+ska = "ska.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]

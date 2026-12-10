@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.egg-info/
+data/index/
+data/logs/
+.env
+.pytest_cache/
+eval/results.json
